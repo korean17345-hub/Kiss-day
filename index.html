@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Kiss Day Dipti Ji ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fecfef);
+  color:white;
+  overflow:hidden;
+}
+
+/* Loading Screen */
+#loader{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to right, #ff9a9e, #fecfef);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:26px;
+  color:#ff1493;
+  z-index:999;
+  animation: fadeOut 2s ease forwards;
+  animation-delay:2.5s;
+}
+
+@keyframes fadeOut{
+  to{opacity:0; visibility:hidden;}
+}
+
+.container{
+  max-width:600px;
+}
+
+/* Pink Glow */
+h1{
+  font-size:48px;
+  color:#ff1493;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+  from{
+    text-shadow:0 0 10px #ff69b4,
+                0 0 20px #ff69b4,
+                0 0 30px #ff1493;
+  }
+  to{
+    text-shadow:0 0 20px #ff1493,
+                0 0 30px #ff69b4,
+                0 0 40px #ff69b4;
+  }
+}
+
+p{
+  font-size:20px;
+  margin-top:20px;
+}
+
+button{
+  margin-top:35px;
+  padding:14px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:#ff1493;
+  color:white;
+  cursor:pointer;
+}
+
+/* Hidden Surprise */
+#surprise{
+  margin-top:25px;
+  font-size:22px;
+  opacity:0;
+  transition: opacity 2s ease;
+  color:#ff1493;
+  font-weight:bold;
+}
+
+/* Hearts */
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation: explode 1s ease forwards;
+}
+
+@keyframes explode{
+  to{
+    transform:translateY(-150px) scale(1.5);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">Entering Dipti Ji's World 💗</div>
+
+<div class="container">
+  <h1>Happy Kiss Day Dipti Ji 💋</h1>
+  <p>
+    Dipti Ji, aap meri zindagi ka sabse pyara hissa ho 💖  
+    Aaj aur hamesha sirf aap hi meri forever ho.
+  </p>
+  <button onclick="startLove()">Tap to Feel My Love 💕</button>
+  <div id="surprise">😘 Ek Virtual Kiss Sirf Aapke Liye 😘</div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function startLove(){
+  document.getElementById("bgMusic").play();
+
+  // Show surprise after 5 sec
+  setTimeout(function(){
+    document.getElementById("surprise").style.opacity="1";
+  },5000);
+
+  // Hearts burst
+  for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="💗";
+    heart.className="heart";
+    heart.style.left=(window.innerWidth/2 + (Math.random()*200-100))+"px";
+    heart.style.top=(window.innerHeight/2)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),1000);
+  }
+}
+</script>
+
+</body>
+</html>
